@@ -4,6 +4,11 @@
 
 Yes, I'm humbling joining the fight to widespread [Rust](https://www.rust-lang.org/), with a tutorial on [Yew](https://yew.rs).
 
+You can see the parts of this series here:
+
+- Tut 01 - This article
+- [Tut 02](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) - Extending the example
+
 ## Part 1: Prerequisites, AKA, installation first
 
 This tutorial _pre-se_ does require at least some Rust knowledge.
@@ -225,7 +230,7 @@ At the end we return a _true_ menaing that we vant to re-render the component
 #### fn view
 
 Finally we will "see" what our component looks like!
-`view` is incharged of (re-)rendering our component in the doom.
+`view` is incharged of (re-)rendering our component in the DOM.
 
 We can return various types, in this case it is a _Html_ object.
 
