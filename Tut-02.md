@@ -6,6 +6,7 @@ You can see the parts of this series here:
 
 - [Tut 01](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-01) - Introduction
 - [Tut 02] - This article
+- [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) - Services and all
 
 In this second part we are going to do some extensions/improvements,
 and hopefully show a little more the potential
@@ -374,3 +375,7 @@ pub fn run_app() -> Result<(), JsValue> {
 We can run and see the rewards of our efforts!
 
 [[img/tut02_run3.jpg]]
+
+We will continue in the next istallment of this tutorial talking about services.
+
+#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-01) [Next Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03)

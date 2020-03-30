@@ -8,6 +8,7 @@ You can see the parts of this series here:
 
 - Tut 01 - This article
 - [Tut 02](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) - Extending the example
+- [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) - Services and all
 
 ## Part 1: Prerequisites, AKA, installation first
 
@@ -316,3 +317,7 @@ We can see the value starting from 0 and a button to add to that value.
 [[img/tut01_final.jpg]]
 
 Mission accomplished!
+
+We will continue in the next istallment of this tutorial talking about how to extend this simple example.
+
+#### [Next Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02)

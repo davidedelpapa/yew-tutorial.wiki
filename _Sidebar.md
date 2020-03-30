@@ -2,5 +2,6 @@
 
 [Source](https://github.com/davidedelpapa/yew-tutorial)
 
-- [Tut 01](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-01)
-- [Tut 02](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02)
+- [Tut 01](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-01) Intro
+- [Tut 02](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) Advanced Intro
+- [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) Services (1)
