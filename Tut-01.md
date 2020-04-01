@@ -9,6 +9,7 @@ You can see the parts of this series here:
 - Tut 01 - This article
 - [Tut 02](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) - Extending the example
 - [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) - Services and all
+- [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
 
 ## Part 1: Prerequisites, AKA, installation first
 

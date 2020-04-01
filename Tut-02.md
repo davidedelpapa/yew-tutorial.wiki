@@ -7,6 +7,7 @@ You can see the parts of this series here:
 - [Tut 01](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-01) - Introduction
 - [Tut 02] - This article
 - [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) - Services and all
+- [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
 
 In this second part we are going to do some extensions/improvements,
 and hopefully show a little more the potential

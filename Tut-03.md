@@ -9,6 +9,7 @@ You can see the parts of this series here:
 - [Tut 01](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-01) - Introduction
 - [Tut 02](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) - Extending the example
 - Tut 03 - This article
+- [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
 
 We keep on extending... With services and more.
 
@@ -229,4 +230,4 @@ As we can see if we select the tik to the _don't bother me_ mode, we log `false`
 
 We will continue in the next istallment of this tutorial talking about more services.
 
-#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) Next Article not yet available
+#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) [Next Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03)
