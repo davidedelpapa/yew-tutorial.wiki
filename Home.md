@@ -12,3 +12,34 @@ Yes, I'm humbling joining the fight to widespread [Rust](https://www.rust-lang.o
 - [Tut 02](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) - Extending the example
 - [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) - Services and all
 - [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
+- [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries
+
+## Code to follow the tutorials
+
+The code has been tagged with the relative tutorial and part.
+
+Use `git checkout tags/<tag-version>` for example:
+
+```Bash
+git clone https://github.com/davidedelpapa/yew-tutorial.git
+cd yew-tutorial
+git checkout tags/v1
+```
+
+Tutorials and relative tags:
+
+| Tag Code |  Tutorial  | Part |
+| -------- | :--------: | ---: |
+| v1       | Tutorial 1 |    1 |
+| v2p0     | Tutorial 2 |    0 |
+| v2p1     | Tutorial 2 |    1 |
+| v2p2     | Tutorial 2 |    2 |
+| v2p3     | Tutorial 2 |    3 |
+| v3p1a    | Tutorial 3 |   1a |
+| v3p1b    | Tutorial 3 |   1b |
+| v3p2a    | Tutorial 3 |   2a |
+| v3p2b    | Tutorial 3 |   2b |
+| v4p0     | Tutorial 4 |    0 |
+| v4p1     | Tutorial 4 |    1 |
+| v5p1     | Tutorial 5 |    1 |
+| v5p2     | Tutorial 5 |    2 |

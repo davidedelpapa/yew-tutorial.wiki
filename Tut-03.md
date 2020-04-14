@@ -10,10 +10,21 @@ You can see the parts of this series here:
 - [Tut 02](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) - Extending the example
 - Tut 03 - This article
 - [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
+- [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries
 
 We keep on extending... With services and more.
 
 ## Part 1: Intro to dirty talking (to the console)
+
+### Code to follow this tutorial
+
+The code has been tagged with the relative tutorial and part.
+
+```Bash
+git clone https://github.com/davidedelpapa/yew-tutorial.git
+cd yew-tutorial
+git checkout tags/v3p1a
+```
 
 I know you have been following me so far. So apart from typos, and some missing dependencies, I hope you have done well so far. Your only concern so far has been to copy and understand the code. What if you had to do it from scratch yourself? I've been doing the old programmer's way: try and error.
 
@@ -88,6 +99,12 @@ Upon running we should see the javascript console being logged.
 
 As you can see its is _bundle.js_ who is actually logging, because there is where our WASM worker is called into play.
 
+#### Code to follow this part
+
+```Bash
+git checkout tags/v3p1b
+```
+
 Logging to the console as is is very primitive. We love our wine, our luxuries, and our logging levels, though.
 In fact, we can provide our WASM frontend and workers with the ability to log different levels of suspicious activities for debugging purposes
 
@@ -114,6 +131,12 @@ Of course we can delve a little deeper and discover some more interesting stuff,
 Reference documentation is found on the [ConsoleService documentation](https://docs.rs/yew/0.14.2/yew/services/console/struct.ConsoleService.html).
 
 ## Part 2: some more dirty talk
+
+#### Code to follow this part
+
+```Bash
+git checkout tags/v3p2a
+```
 
 Lowering ourselves in the realm of services, we find a handy little service: a dialog.
 
@@ -175,6 +198,12 @@ With our trusty useless modal now showing
 [[img/tut03_run3.jpg]]
 
 ### Confirm
+
+#### Code to follow this part
+
+```Bash
+git checkout tags/v3p2b
+```
 
 The `Confirm` dialogue is actually the less useless of the two modals, since it returns something: it is a dialogue that steals the focus from the page, and shows a message with an `OK` and a `CANCEL` button. It returns a bool, with true meaning OK, flase all other cases.
 

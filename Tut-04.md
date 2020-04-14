@@ -8,11 +8,22 @@ You can see the parts of this series here:
 - [Tut 02](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-02) - Extending the example
 - [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) - Services and all
 - Tut 04 - This article
+- [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries
 
 In this fourth part we are going to do some "minor" improvements,
 and hopefully show a little more the potential of the [Yew framework](https://yew.rs)
 
 In this article we will be tinkering around,as usual; after which we'll start to see the light and usefulness at the end of the tunnel (still, the exit is far away).
+
+### Code to follow this tutorial
+
+The code has been tagged with the relative tutorial and part.
+
+```Bash
+git clone https://github.com/davidedelpapa/yew-tutorial.git
+cd yew-tutorial
+git checkout tags/v4p0
+```
 
 ## Part 0: Cleanup
 
@@ -89,6 +100,12 @@ impl Component for App {
 Away with consoles and dialogs, and even random numbers. We are just adding `1` and removing `1`, literally.
 
 ## Part 1: Being persistent
+
+#### Code to follow this part
+
+```Bash
+git checkout tags/v4p1
+```
 
 After cleaning up we can now bring back a service, the [storage](https://developer.mozilla.org/en-US/docs/Web/API/Storage).
 
@@ -419,6 +436,15 @@ Well checkout my [yew-todolist](https://github.com/davidedelpapa/yew-todolist).
 Live at [yew-todolist.surge.sh](yew-todolist.surge.sh).
 It has got a _manifest.json_ to make it real PWA.
 
+#### Code to follow this part
+
+It is another repository:
+
+```Bash
+git clone https://github.com/davidedelpapa/yew-todolist.git
+cd yew-todolist
+```
+
 In order to make the manifest, I used this [firebase app](https://app-manifest.firebaseapp.com/), then you just link back to the _index.html_
 
 ```html
@@ -432,4 +458,4 @@ Speacking of the things you should really notice is that I made a separate _depl
 An iteresting thing is that I refactored the code to separate thevirtualdb out of the _app.rs_ in its own _database.rs_.
 Moreover, I implemented a different status system for each todo, `Active`, `Completed`, `Archived`. For now there is no turning back from completed to active (if someone completed it by error), and the archived are removed from the interface but sit on the database. In the future I should make filters for views (active, completed, archived), ways to restore, adding the beginning date-completion date. Ways to completely remove old archived tasks. An export function could be useful too. Some of the these things we could implement with the knowledge so far gained, some other we really have to learn more concepts; so stay tuned for more!
 
-#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) Next Article not yet available
+#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) [Next Article]- [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries

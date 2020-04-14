@@ -8,6 +8,7 @@ You can see the parts of this series here:
 - [Tut 02] - This article
 - [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) - Services and all
 - [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
+- [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries
 
 In this second part we are going to do some extensions/improvements,
 and hopefully show a little more the potential
@@ -15,6 +16,16 @@ of the [Yew framework](https://yew.rs)
 
 In this article we will be tinkering around, in order to understand better the concepts
 at work in Yew. We will do also some project related stuff, which is more general or more frontend specific, and less related with Yew. Let's go!
+
+### Code to follow this tutorial
+
+The code has been tagged with the relative tutorial and part.
+
+```Bash
+git clone https://github.com/davidedelpapa/yew-tutorial.git
+cd yew-tutorial
+git checkout tags/v2p0
+```
 
 ## Let's script our way through the boring stuff
 
@@ -127,6 +138,12 @@ Without further ado, let's thinker around with the code inside our _src/app.rs_
 
 ### Part 1: Add a new message
 
+#### Code to follow this part
+
+```Bash
+git checkout tags/v2p1
+```
+
 First of all, let's add a new message, let's say, to decrease the counter.
 
 ```rust
@@ -171,6 +188,12 @@ This too is quite self-explanatory. Let's check it out starting the server.
 Well good. We can even go negative if we want. What about implementing the logic to avoid negative numbers, but stop to `0`? Can you implement it? (My solution in code)
 
 ### Part 2: What if we want to handle a list instead
+
+#### Code to follow this part
+
+```Bash
+git checkout tags/v2p2
+```
 
 What if we want the counter instead to be a list, and increase the elements of that list?
 This is plain ol'Rust, let's do it!
@@ -250,10 +273,16 @@ We can now run and check the results.
 
 Well, I did add some random items.
 
-OK, but should not do something useful instead of just Rusting around?
+OK, but should we not do something useful instead of just Rusting around?
 Hold your horses cowboy, we first need some more understanding of how to work in Rust with WASM, and the Yew framework.
 
 ### Part 3: Display the Vec the nice way
+
+#### Code to follow this part
+
+```Bash
+git checkout tags/v2p3
+```
 
 Rust's `format!` is great and all, but sure displaying a vec in debug mode is not that great frontend practice, is it?
 
