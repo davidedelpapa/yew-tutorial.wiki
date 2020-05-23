@@ -7,3 +7,4 @@
 - [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) Services (1)
 - [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) Services (2)
 - [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) External libs
+- [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) Custom Components

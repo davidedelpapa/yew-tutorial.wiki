@@ -9,6 +9,7 @@ You can see the parts of this series here:
 - [Tut 03](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-03) - Services and all
 - [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
 - Tut 05 - This article
+- [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) - Custom Custom Custom
 
 In this fifth part we are going to see how to use external libraries in our app.
 
@@ -578,4 +579,4 @@ Finally both the services of this tutorial in action.
 Lots of words for today, I hope you enjoyed working with APIs, because it will be our bread and butter for the next tutorials and for real world apps.
 Stay tuned and excited.
 
-#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) Next Article Not Yet Available
+#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04)[Next Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06)
