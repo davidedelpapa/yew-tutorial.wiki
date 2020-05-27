@@ -23,9 +23,11 @@ cd yew-tutorial
 git checkout tags/v5p1
 ```
 
-## Part 1: where are all the good libraries?
+## Part 1: Where are all the good libraries?
 
-Easy to answer: [NPM](https://www.npmjs.com/). NPM stands for who knows what (check on their website). We already used it to install [rollup](https://rollupjs.org), back in [Tutorial 1](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-01):
+Easy to answer: [NPM](https://www.npmjs.com/). Little presentation for those who do not know, skip ahead to the first section (**index.html**) at will.
+
+NPM stands for who knows what (check it on their website), and we already used it to install [rollup](https://rollupjs.org), back in [Tutorial 1](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-01):
 
 ```sh
 npm install --global rollup
@@ -33,19 +35,25 @@ npm install --global rollup
 
 Of course this is the command line utility, to fetch and install javascript libraries and tools in the system, or in the current [node](https://nodejs.org) project.
 
-However, we need not to install a library in our project as code running on our machine (which is still doable, but only if you are using rust/wasm to create libraries for the back-end), instead we need code usable in the front-end, that is, the code must be downloaded from the client's browser.
+However, we need not to install a library in our project as code running on our machine (which is still doable, but only if you are using rust/wasm to create libraries for the back-end. Or, for some help as we will see very soon). Instead, we need the code to be usable in the front-end, that is, the code must be downloaded from the client's browser.
 
 For these cases there is another tool that will come to our rescue [UNPKG](https://unpkg.com): this is in fact a repository of the same libraries that are on NPM, but available as CDN (content deliverly network). Of course, we already were using it, in the _index.html_ there's the line to summon our css framework, [picnic](https://picnicss.com), but I didn't linger too much on it:
 
 ```html
 <link rel="stylesheet" href="https://unpkg.com/picnic" />
 ```
+Both npm and unpkg are ways to manage JavaScript libraries, so why are we discussing them in a Rust/WASM context? Well, as of today the development in the web technologies is tied to JavaScript: we can copile Rust into WASM, but the WASM itself is loaded trhough JS. Even other, similar technologies, such as TypeScript, or even Flutter, all compile (better still, _traspile_) to JS. There's not going around in the Web without JS. Even using server side languages (Perl, PHP, Python, the same Javascript through Node, ...) they have to resort many a time to Javascript **in** the browser to be usable.
 
-As usual we'll go with a practical approach. We'll start off with a minimalist example.
+Of course, I do not want to transform this in a JS course; I don't want to transform it in a HTML5 or CSS course either. However, when dealing with web technologies some JS, HTML5, or CSS will be useful. We'll restrict ourself here to the bare minimum. In a way it is also useful, because many will want to use WASM _in conjunction with_ the other web technologies. Going on writing this series I realized that the more I want to teach something useful, the more we need to touch arguments which are not strictly connected to Rust/Yew/WASM. For example, in the next installment we will talk about a little more nuanced devops, for example, involving hot reload in the browser, node apps, and shell (Bash) scripts. I'll leave these as optional, but I really think we should take advantage of the whole available stack whenever posssible.
+
+So many times this means loading and use JS libraries, and that we will presently do.
+
+Back to work: as usual we'll go about with a practical approach. We'll start off with a minimalist example, though.
 
 ### index.html
 
-In our _index.html_ we have to link the libray we are going to use: [uuid](https://github.com/uuidjs/uuid)! (I know there's already the Rust one, but it's for semplicity's sake)
+In our _index.html_ we have to link the libray we are going to use: [uuid](https://github.com/uuidjs/uuid)! This JS library is used to create a [universally unique identifier: uuid
+](https://en.wikipedia.org/wiki/Universally_unique_identifier) (I know there's already the Rust one, but it's for semplicity's sake).
 
 ```html
 <!DOCTYPE html>
@@ -86,8 +94,9 @@ extern "C" {
 ```
 
 - We are going to use an external JS libray, therefore we need to import with the FFI interface all the object and functions we need to use, remembering to bind each with the `#[wasm_bindgen]`
-- `JsValue` is the type for all values coming from JavaScript. We can use it as return type from JS functions, then try to convert it to Rust types. We already use it as part of the return type of `run_app()` in our _src/app.rs_ so it should not be shockingly new.
-  However up to now we have not got around to play with it. Coming very soon.
+- We are using the uuid version 4, so we only need to interface with that funtion (`uuidv4`), we can skip interfacing other JS modules in this libray and concentrate only on what is needed.
+- `JsValue` is the type for all values coming from JavaScript. We can use it as return type from JS functions, then try to convert it to Rust types. We already use it all the times as part of the return type of `run_app()` in our _src/app.rs_ so it should not be shockingly new.
+  However up to now we have not got around to play with it: coming up very soon.
 
 ```Rust
 #[derive(Default)]
@@ -96,7 +105,7 @@ pub struct ExternalService();
 
 We declare a struct for the service. We did not have any need really, but in this way we can modify it later on.
 
-Time in _impl_ our struct!
+Time to _impl_ our struct!
 
 ```Rust
 impl ExternalService {
@@ -117,13 +126,13 @@ impl ExternalService {
 
 the _new()_ function does not present any difficulty, that is why it's there without further thought.
 
-Instead we have a more interesting function `uuidv4` which will manage for us the connection with the `uuid` package. We have defined the return type of the _external_ `uuidv4` as a `JsValue`; now ve have to call and convert it to a more useful `String`
+Instead we have a more interesting function `uuidv4` which will manage for us the connection with the `uuid` package. We have defined the return type of the _external_ `uuidv4` as a `JsValue`; now ve have to call it and convert the result to a more useful `String`
 
-- `let v = uuidv4()`: we assign the result of the function to variable `v`: this is effectively a `JsValue` now.
+- `let v = uuidv4()`: we assign the result of the JS `uuidv4()` function to the variable `v`: this variable is effectively a (`web_sys`) `JsValue` now.
 - `v.as_string()`: we try to convert the `JsValue` into a Rust `String`;
 - `.unwrap_or_else`: the _as_string()_ may fail, so we need to uwrap its return type; in case it fails we use an `unwrap_or_else` that allows us to get the result from the return of a closure.
-- `console::log_1(&JsValue::from_str("Can't get a uuid"))`: we start the closure by logging the sentence "Can't get a uuid", however to do so we need to pass to the `console::log_1` a reference to a JsValue. Why would we not use Yew's console? First of all, Yew's console service is for the Yew part, while the code in _src/external.rs_ is more general, and low level. Secondly, we can instantiate Yew's services in the Yew part, creating the `ServiceConsole` there; here we are in the low side of the stack, better to use some more appropriate low-level tools. However, I mainly did it to show you how to use a console independently of Yew.
-- After logging, we return an **empy string**. Why would we do so? well, in _src/app.rs_ will be more evident, but just as is: generally speaking if a front-end control is returning an error, it is less ugly to not show red errors and all to the user. If the user for example pushes a button and nothing happens, the user will think the interface is broken and still go on. However, if the user starts to see error codes, messages, and all, will start to get worried about what really is happening under the hood, what went wrong, and so on. A better solution that showing nothing is a system that catches the error, and just shows to the user a message saying what went wrong in plain and simple English (if it's not accurate, no problem); the important is not to worry people with debugging messages, which. at the end of the day, it's not meant for them. A simple "The service is not working at the moment", would suffice, so if you want to substitute the empy string for it, go ahead.
+- `console::log_1(&JsValue::from_str("Can't get a uuid"))`: we start the closure by logging the sentence "Can't get a uuid", however to do so we need to pass a reference to our JsValue to the `console::log_1`, which is the `web_sys` console. Why would we not use Yew's own console? First of all, Yew's console service is for the Yew part, while the code in _src/external.rs_ is more general, and low level. Secondly, we can instantiate Yew's services in the Yew part, creating the `ServiceConsole` there; here we are in the low side of the stack, better to use some more appropriate low-level tools. However, it is always doable, but I mainly did it to show you how to use a console independently of Yew ( :wink: ).
+- After logging, we return an **empy string**. Why would we do so? well, in _src/app.rs_ this will be more evident, but just as is: generally speaking if a front-end control is returning an error, it is less ugly to not show red errors and whistles to the user. If the user for example pushes a button and nothing happens, the user will think the interface is broken and still go on. However, if the user starts to see error codes, messages, and all, the user will start to get worried about what really is happening under the hood, what went wrong, and so on. A better solution that showing nothing is a system that catches the error, and just shows to the user a message saying what went wrong in plain and simple English (if it's not accurate, no problem); the important is not to worry people with debugging messages, which, at the end of the day, are meant for developers, not for users. A simple "The service is not working at the moment", would suffice, so if you want to substitute the empy string with this message, go ahead. I know I am opinionated. In any case, if you need to show a modal to the user, you already know how to do it from previous articles.
 
 Our _src/external.rs_ is complete, fully functional, and modular enough to accept improvements.
 
@@ -131,7 +140,7 @@ Our _src/external.rs_ is complete, fully functional, and modular enough to accep
 
 The addition to the _src/lib.rs_ is minimal: we just need to add a `mod external;` after `mod app;`, in order to use the _src/external.rs_
 
-The file looks like the following:
+The whole file looks like the following:
 
 ```Rust
 #![recursion_limit = "256"]
@@ -214,7 +223,7 @@ The `update` function is easy enough, we assign to the `App.uuidv4` the result o
     }
 ```
 
-Also the `view` function is not complex at all, we diplay a button to request the `uuid`, that we will display inside the `<p>` tags. Notice that if the string is new, the `<p>` tags will be empty, likewise if there is an error. The console though, will show that error.
+Also the `view` function is not complex at all, we diplay a button to request the `uuid`, that we will display inside the `<p>` tags. Notice that if the string is new, the `<p>` tags will be empty, likewise if there is an error. The console though, will show that error, as we discussed above for the _external.rs_ file: in this way user needs are kept separated from dev needs.
 
 ### Cargo.toml
 
@@ -227,9 +236,9 @@ yew = "0.12"
 web-sys = { version = "0.3", features = ["console"] }
 ```
 
-The `console` is feature-gated in `web-sys`, that is we need to compile `web-sys` explicitly with the feature `console` in order to use it.
+The `console` is feature-gated in `web-sys`, that is, we need to compile `web-sys` explicitly with the feature `console` in order to use it.
 
-There is nothing left for us, but run our app.
+There is nothing left for us, but to run our app.
 
 [[img/tut05_run1.jpg]]
 
@@ -242,7 +251,9 @@ Here an image of a uuid we got.
 ## Part 2: improve our app with API's
 
 API is the real deal in the external servces world.
-However, API discoverability is a huge problem. If you know of an API and need to integrate it directly in your app, look no further than this Part here.
+However, API discoverability is a huge problem (don't let me started rambling on this).
+
+However, if you know of an API and need to integrate it directly in your app, look no further than this Part here.
 
 #### Code to follow this part
 
@@ -250,11 +261,11 @@ However, API discoverability is a huge problem. If you know of an API and need t
 git checkout tags/v5p2
 ```
 
-We will add a _src/api.rs_ to our project, so that we can keep everything organized. However, let's procede in an orderly fashion.
+We will add a _src/api.rs_ to our project, so that we can keep everything organized. Let's procede in an orderly fashion.
 
 ### Cargo.toml
 
-We here need a new library, [anyhow](https://crates.io/crates/anyhow); we brought back also `serde`
+We here need a new Rust library, [anyhow](https://crates.io/crates/anyhow); we brought back also `serde`
 
 ```toml
 [dependencies]
@@ -266,7 +277,7 @@ serde = "1"
 ```
 
 Anyhow is a crate for error managment. It is a solution that allows a fair balance between control and semplicity. It does not allow for fine-graded granular error messages, but this is not its target.
-Custom error messages are good for building a library, not for frontend developers.
+After all, custom error messages are good for building a library, not for frontend developers.
 Instead what it lacks in control is given back by the ease of use. We shall see it in action very soon.
 
 ### src/lib.rs
@@ -292,10 +303,10 @@ pub fn run_app() -> Result<(), JsValue> {
 
 Our new shiny api interface.
 To test a web API, we shall try [hostip.info](http://api.hostip.info/get_json.php).
-They have an API that checks your host ip adress, and sends it back in a JSON objects, together with other information (the other info is seldom available, but it is of no use for this specific task anyway).
+They have an API that checks your host ip adress, and sends it back in a JSON object, together with other information (the other info is seldom available, and it is of no use for this specific task anyway).
 In other words, it acts like a echo server, but for the caller address. It is very useful for geo-related applications.
 
-Two words about the [fetch](https://docs.rs/yew/0.14.2/yew/services/fetch/index.html) architecture. Yew relies on the browser's standard, wich is build arounf JavaScript Promises. Thus it is a inherently async task.
+Two words about the [fetch](https://docs.rs/yew/0.14.2/yew/services/fetch/index.html) architecture. Yew relies on the browser's standard, wich is build around JavaScript Promises. Thus it is a inherently async task.
 Wat it means is that there will be a fair bit of ping-pong between the browser and the API server. For this reason our code can be thought this way:
 
 ```
@@ -327,7 +338,7 @@ use yew::services::fetch::{FetchService, FetchTask, Request, Response};
 We are using `anyhow` and `serde` as promised, but also a `use yew::callback::Callback`, to manage our callback.
 We are using also an impressive series of elements in the fetch service, `use yew::services::fetch::{FetchService, FetchTask, Request, Response}`.
 
-Topping it all, we have the `use yew::format::{Json, Nothing}`, formats, since usually all API services get objects and send objects in the JSON format. `Nothing` will be needed in the GET request body.
+Topping it all, we have the `use yew::format::{Json, Nothing}` formats, since usually all API services get objects and send objects in the JSON format. `Nothing` will be needed in the GET request body (pun intended).
 
 Next, we'll have a struct to handle the JSON response from the server.
 
@@ -355,7 +366,7 @@ In this case, we are interested only in the `ip` field. However, the server will
 
 I invite you always to check carefully and reproduce the server response. Go visit [http://api.hostip.info/get_json.php](http://api.hostip.info/get_json.php).
 
-Of curse, there are ways to get in a somewhat hacky manner just the one field needed.
+Of curse, there are ways to get in a somewhat hacky manner just the one `ip` field needed.
 However, many times you will need more than one field; moreover, it is easier to adapt the code, should the server's response signature, or version, change afterwards.
 
 Next we will instantiate the main struct, _HostipService_:
@@ -378,7 +389,7 @@ impl HostipService {
     }
 ```
 
-We start the `impl` of our _HostipService_ struct. Nothing new in the _new_ function.
+We start the `impl` of our _HostipService_ struct. Nothing new in the _new_ function (I shuld quit making puns, it became a vice).
 
 ```Rust
     pub fn get_response(&mut self, callback: Callback<Result<ServerResponse, Error>>) -> FetchTask {
@@ -400,28 +411,28 @@ We start the `impl` of our _HostipService_ struct. Nothing new in the _new_ func
 }
 ```
 
-We will analyze the _get_response_ very carefully:
+Don't get scared: we will analyze the _get_response_ very carefully:
 
 - First thing we can notice: it gets a `Callbak` as argument, of the type _Result_. We are Handling Error through the`anyhow` crate for this Result.
 - The function returns a `FetchTask` that we will store in our _App_
-- We then store the Web API URL in a _url_ variable, and we create a named closure that will be called by the fetch architecture, when the response from the API arrives to the page.
+- We first store the Web API URL in a _url_ variable, and we create a named closure that will be called by the fetch architecture, when the response from the API arrives to the page.
 - Inside the closure we have to move first the response that we will receive by the server.
 - We unpack the response into the _meta_ (headers), and _data_ (body of the response). We wrap in `Json` the _data_
-- as usaul for HTTP based services, the header will contain a code **200** if all went well, otherwise an error code. Thus we check if the _status_ is a success (200), or not (all other codes). `meta.status.is_success()` is useful for the purpose.
-- In case of success, we need to return our result. The problem is that this is no ordinary function, with a `return` keyword. In this case we have to `emit` our `callback`, that is, we will send the return to the callback, in this case the JSON wrapped _data_. We have to return the response in this indirect way (through side effects), because we will return a `TaskService`, that is needed to handle the fetching process.
-- In case of failure, we `emit` the error, using the `anyhow!` macro to pass to it the error with a custom message, in which we embed also the `status`, so we know the error status of the API Server.
+- as usual for HTTP based services, the header will contain a code **200** if all went well, otherwise an error code. Thus we check if the _status_ is a success (200), or not (all other codes). `meta.status.is_success()` is useful for the purpose.
+- In case of success, we need to return our result. The problem is that this is no ordinary function, with a `return` keyword. In this case we have to `emit` our `callback`, that is, we will send the return of the API service to the callback, in this case the JSON wrapped _data_. We have to return the response in this indirect way (through side effects), because we will return a `TaskService`, that is needed to handle the fetching process.
+- In case of failure, we `emit` the error, using the `anyhow!` macro to raise the error with a custom message, in which we embed also the `status`, so we know the error status of the API Server.
 - Now to the meatier part of the _get_response_: we prepare _Request_ for the server, as a `GET` request, using `Request::get`; we pass to it the url of the API server, and `Nothing` as the body. In reality it is **not** "nothing", but a formatted body that counts as a no-body (because there's no need) for the server. That is where we use our `use yew::format::Nothing`.
-- Finally we return the `fetch` task (which actually can be sent now). To this task we pass both the request we just prepares, and the closure to be called when the response by the server is back.
+- Finally we return the `fetch` task (which actually can be sent now). To this task we pass both the request we just prepared, and the closure to be called when the response by the server is back.
 
 To recap, the process unfolds this way:
 
 1. we send a request to the server API through the FetchService `self.fetchserv.fetch(request, handler.into())`, to which we pass the request we want to send and a closure to handle the callback
-2. FetchService sends the requests, and waits for the answer, which it then passes on to the closure it received.
-3. the closure is responsible to call the `Callback<Result<ServerResponse, Error>>`, through the `emit` function, it order to emit the data or the response.
+2. FetchService sends the requests to the web API service, and waits for its answer, which it then passes on to the closure.
+3. the closure is responsible to call the `Callback<Result<ServerResponse, Error>>`, through the `emit` function, in order to emit the data of the response or the error (both are `emit`ted trhough the same `Callback`).
 4. the callback will take care of calling the appropriate _Msg_, but we will see this in the _src/app.rs_
 
 As we can see, the answer is first taken care of by the first closure, then the closure has the possibility to pass the control to a callback, in order to inform the relevant components in the User Interface.
-It is a chain of pieces of codes that takes care of the response for a reason: one thing is to handle the response at the level of http requests, responses, and errors, and quite another thing is to deal with the content of the response, and render the user interface accordingly.
+There must be a chain of pieces of code that takes care of the response for a reason: one thing is to handle the response at the level of http requests, responses, and errors, and quite another thing is to deal with the content of the response, and render the user interface accordingly (do you remember the 7 application layers of the internet?)
 
 We shall see the `callback` in action very soon, inside the _src/app.rs_.
 
@@ -470,7 +481,7 @@ pub struct App {
 }
 ```
 
-We added a `ipservice` to hold the `HostipService`, `r` will hold the `ServerResponse`, wrapped in a Option. _HostipService.get_response_ returns a `FetchTask`, but we'll initialize `r` with `None` in our _new()_, and then we'll assign to it the response from _HostipService.get_response_.
+We added a `ipservice` to hold the `HostipService`, `r` will hold the `ServerResponse`, wrapped in a Option. _HostipService.get_response()_ returns a `FetchTask`, but we'll initialize `r` with `None` in our _new()_, and then we'll assign to it the response from _HostipService.get_response()_.
 
 As we said, we have a `callback` property to hold our `Callback`; `task` and `console` will hold the `FetchTask` and the `ConsoleService` respectively.
 
@@ -498,18 +509,18 @@ impl Component for App {
     }
 ```
 
-In _create_, as usual, we initialize our struct. Everything goes nice and smooth, but do watch out for the line where I wrote **watchout!**. We clone() the link, because we will really need not to move it just at this point. As we know, the borrow checker does not know what mercy is, it is an Angel of Justice, and may justice be done! So remember to clone if you need to use it again afterwards: it will spare you a long list of errors and a red stained console, which is the usual job made by this Angel of Destruction.
+In _create_, as usual, we initialize our struct. Everything goes nice and smooth, but do watch out for the line where I wrote **watchout!** We _clone()_ the link, because we will really need not to move it just at this point. As we know, the borrow checker does not know what mercy is, it is an Angel of Justice, and may justice be done! So remember to clone if you need to use it again afterwards: it will spare you a long list of errors and a red stained console, which is the usual job made by this Angel of Destruction.
 
-All jockes apart, we do love Rust because of the power given us by the borrow checker, don't we?
+All jokes apart, we do love Rust because of the power given us by the borrow checker, don't we?
 
 The focus point here, though, is the `App::callback`: In fact it is here that the 'magic' will happen, as we pass the `Msg::IpResponseReady` to the `Callback`, and our code in the _src/api.rs_ will trigger this message with te response needed. Thus, the message `IpResponseReady` will not be triggered by the UI, but by the code.
 
-Notice that the callback is a function of _link_: that is way we needed to clone it before otherwise we could not generate a callback.
+Notice that the _callback()_ belongs to _link_: that is why we needed to clone the link before otherwise we could not generate a callback.
 
 The rest of the constructor is simple init logic.
 
 Our _update_ has grown in response to the _Msg_ growth, and then some more.
-In fact, since `Msg::IpResponseReady` contains an Option, we need to have it unpacked for the _match_: a branch for the _Ok()_, and another for the _Err()_.
+In fact, since `Msg::IpResponseReady` contains an Option, we need to have it unpacked for the _match_: a branch for the _Ok()_, and another for the _Err()_: that makes for two additional branches, instead of one.
 
 ```Rust
     fn update(&mut self, msg: Self::Message) -> ShouldRender {
@@ -535,9 +546,9 @@ In fact, since `Msg::IpResponseReady` contains an Option, we need to have it unp
     }
 ```
 
-`Msg::GetIpResponse` calls the _ipservice.get_response()_ passing to it the `Callback` and returnng the response (which is a FetchTask) as an Option, as we have said before.
+`Msg::GetIpResponse` calls the _ipservice.get_response()_ passing to it the `Callback` and returning the response (which is a FetchTask) as an Option, as we have discussed before.
 
-The `Msg::IpResponseReady` Ok() branch first saves in `App::r` the response, wrapped in Option with _Some()_. After this, we print to the JS Console the JSON wrapped response. Then, as said, we extract the `ip` field from the JSON response, and assign it to our `App::ip` prop; of course to do so we need to get a reference to the response, uwrap it, get the field and clone it...
+The `Msg::IpResponseReady` Ok() branch first saves in `App::r` the response, wrapped in Option with _Some()_. After this, we want to print to the JS Console the JSON wrapped response, just for reference (delete it at will). Then, as said, we extract the `ip` field from the JSON response, and assign it to our `App::ip` prop; of course to do so we need to get a reference to the response, uwrap it, get the field and clone it...
 
 One thing to notice: we could really spare us to save the response in `App::r` if we really need only to extract the `ip` field. In fact, we could refactor the code deleting it altogether. We have no need also to print the response to the Console. We just are showing the code, because it might well be that in a real world situation we need the whole response, or to serialize it inside different props.
 
@@ -558,7 +569,9 @@ The _view_ is quite minimalist indeed:
     }
 ```
 
-We fire the `Msg::GetIpResponse` message trough a button, and we added code to show the `ip` prop wrapped in a `<h1>` tag.
+We fire the `Msg::GetIpResponse` message trough a button, and we added code to show the `ip` prop wrapped in a `<h1>` tag. As promised: the view logic should refrain from handling too much backstage logic, it should just show (well, sometimes it is unavoidable, but still).
+
+In this example we can appreciate how a well prepared handling of the props results in a terser view code. THis is needed also because many times the view is already cluttered by CSS related classes, etc...
 
 In action it looks like this:
 
@@ -579,4 +592,4 @@ Finally both the services of this tutorial in action.
 Lots of words for today, I hope you enjoyed working with APIs, because it will be our bread and butter for the next tutorials and for real world apps.
 Stay tuned and excited.
 
-#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04)[Next Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06)
+#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) [Next Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06)
