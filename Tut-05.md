@@ -10,6 +10,7 @@ You can see the parts of this series here:
 - [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
 - Tut 05 - This article
 - [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) - Custom Custom Custom
+- [Tut 07](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07) - Custom like a bike
 
 In this fifth part we are going to see how to use external libraries in our app.
 
@@ -569,9 +570,9 @@ The _view_ is quite minimalist indeed:
     }
 ```
 
-We fire the `Msg::GetIpResponse` message trough a button, and we added code to show the `ip` prop wrapped in a `<h1>` tag. As promised: the view logic should refrain from handling too much backstage logic, it should just show (well, sometimes it is unavoidable, but still).
+We fire the `Msg::GetIpResponse` message trough a button, and we added code to show the `ip` prop wrapped in a `<h1>` tag. As promised: the view logic should refrain from handling too much backstage logic, it should just show a nice view (well, sometimes it is unavoidable, but still).
 
-In this example we can appreciate how a well prepared handling of the props results in a terser view code. THis is needed also because many times the view is already cluttered by CSS related classes, etc...
+In this example we can appreciate how a well prepared handling of the props results in a terser view code. This is needed also because many times the view is already cluttered by CSS related classes, etc...
 
 In action it looks like this:
 

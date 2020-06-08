@@ -10,6 +10,7 @@ You can see the parts of this series here:
 - [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
 - [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries
 - Tut 06 - This article
+- [Tut 07](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07) - Custom like a bike
 
 In this sixth part we are going to see how to write and use custom components (and more... as usual...).
 
@@ -353,6 +354,13 @@ Component cleanup logic goes here.
 
 ## Part 2 Simplify (I)
 
+#### Caveat
+
+When I started to write the code for this tutorial, and then the text, Yew had just bumped up a version (0.15), but I waited to update to it, I updated only to the 0.14; as I show next, the crate we had to use, _yewtil_, was not compatible with several recent versions (stuck to 0.10!!!). So, as I explain next, I forked it and bumped it up myself. Then Yew bumped up version again, and this time _yewtil_ has beeen moved into Yew's own workspace. However, the versions in _crates.io_ have not been synced so far, while to use the new version of Yew there is quite a change to be done to the codebase, so at this point it is useless for me to try and correct all the following, expecially since I have tagged all versions for reference. So, be patient please: I will show in the following tutorial how to use the latest version of Yew, and how to properly use the official _yewtil_ and not my own fork. But for now, for the sake of understanding the concepts, I will leave the following unchanged.
+The next tutorial is scheduled to come up next week, so you will not need to wait too much, and you will be able to use the new Yew, and Yewtil then. Be patient: Yew is still a maturing ecosystem; as I am trying to show, it is aleady quite usable, but with some caveats, as it is evolving still up to version 1.0
+
+#### Intro to part 2
+
 There are some ways to simplify our code for components: here we will show one of them. We will make use of a crate named [yewtil](https://crates.io/crates/yewtil). Beware, this crate is experimental, and so far there is not the support for Yew 0.14. While waiting for it I made a temporary fork on my github to bump this crate to Yew 0.14. This is all not too orthodox, but while we wait for the new releases, let me show you how simplifying can be done. If you want to stick to the known path keep working with vanilla Yew, as shown in part 1.
 
 For this part I will show you the power of yewtil's **pure components**
@@ -365,7 +373,7 @@ git checkout tags/v6p2
 
 ### Cargo.toml
 
-We would usually add a reference to Yewtil here, and when the version will be updated I will correct this part of the tutorial. For the time being we wll refer to my updated fork.
+We would usually add a reference to Yewtil here, and when the version will be updated I will correct this part of the tutorial. For the time being we will refer to my updated fork.
 
 ```toml
 [dependencies]
@@ -793,4 +801,4 @@ It's all for today.
 I'm tired, but I hope these little modifications will help you to build real world apps.
 Stay tuned!
 
-#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) Next Article is not yet available.
+#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) [Next Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07)

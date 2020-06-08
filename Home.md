@@ -14,6 +14,7 @@ Yes, I'm humbling joining the fight to widespread [Rust](https://www.rust-lang.o
 - [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
 - [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries
 - [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) - Custom Custom Custom
+- [Tut 07](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07) - Custom like a bike
 
 ## Code to follow the tutorials
 
@@ -47,5 +48,8 @@ Tutorials and relative tags:
 | v6p1     | Tutorial 6 |    1 |
 | v6p2     | Tutorial 6 |    2 |
 | v6p3     | Tutorial 6 |    3 |
+| v7p1     | Tutorial 7 |    1 |
+| v7p2     | Tutorial 7 |    2 |
+| v7p3     | Tutorial 7 |    3 |
 
 
