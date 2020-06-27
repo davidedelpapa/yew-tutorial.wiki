@@ -107,6 +107,7 @@ The code has been tagged with the relative tutorial and part, in `yew-weather` r
 git clone https://github.com/davidedelpapa/yew-weather.git
 cd yew-weather
 git checkout tags/v8p2
+```
 
 ### index.html
 
