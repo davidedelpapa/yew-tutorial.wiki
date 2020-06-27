@@ -11,6 +11,7 @@ You can see the parts of this series here:
 - Tut 05 - This article
 - [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) - Custom Custom Custom
 - [Tut 07](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07) - Custom like a bike
+- [Tut 08](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-08) - Dr. Ferris, I presume? Web Geography, injected with Rust! [P. I]
 
 In this fifth part we are going to see how to use external libraries in our app.
 

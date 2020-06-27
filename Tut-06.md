@@ -11,6 +11,7 @@ You can see the parts of this series here:
 - [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries
 - Tut 06 - This article
 - [Tut 07](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07) - Custom like a bike
+- [Tut 08](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-08) - Dr. Ferris, I presume? Web Geography, injected with Rust! [P. I]
 
 In this sixth part we are going to see how to write and use custom components (and more... as usual...).
 

@@ -10,6 +10,7 @@ You can see the parts of this series here:
 - [Tut 04](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-04) - ...and services for all
 - [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries
 - [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) - Custom Custom Custom
+- [Tut 08](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-08) - Dr. Ferris, I presume? Web Geography, injected with Rust! [P. I]
 - Tut 07 - This article
 
 In this seventh part we are going to see how to update to the new version of yew; then again we will how to write and use custom components using _yewtil_.
@@ -484,4 +485,4 @@ I created an error by disconnecting the Internet, so I got an error _Could not c
 
 We covered more stuff than I had originally had planned to do, so this seventh installment really had to be added to cover the `yewtil` interface. I had planned to cover some practical example, but I have to postpone it to the following tutorial. So stay excited: we'll finally cover practical applications starting from next article!
 
-#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) Next Article is not yet available.
+#### [Previous Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) [Next Article](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-08)

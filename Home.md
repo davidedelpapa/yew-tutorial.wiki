@@ -15,6 +15,7 @@ Yes, I'm humbling joining the fight to widespread [Rust](https://www.rust-lang.o
 - [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) - Drive through libraries
 - [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) - Custom Custom Custom
 - [Tut 07](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07) - Custom like a bike
+- [Tut 08](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-08) - Dr. Ferris, I presume? Web Geography, injected with Rust! [P. I]
 
 ## Code to follow the tutorials
 
@@ -52,4 +53,13 @@ Tutorials and relative tags:
 | v7p2     | Tutorial 7 |    2 |
 | v7p3     | Tutorial 7 |    3 |
 
+Tutorial 8 is under another repo:
 
+[Yew Weather](https://github.com/davidedelpapa/yew-weather)
+
+With the following tags:
+
+| Tag Code |  Tutorial  | Part |
+| -------- | :--------: | ---: |
+| v8p2     | Tutorial 8 |    2 |
+| v8p3     | Tutorial 8 |    3 |

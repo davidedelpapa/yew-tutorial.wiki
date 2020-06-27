@@ -9,3 +9,4 @@
 - [Tut 05](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-05) External libs
 - [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) Custom Components
 - [Tut 07](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07) Custom Components(II)
+- [Tut 08](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-08) 1st Practical Project [P. I]
