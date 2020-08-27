@@ -12,6 +12,7 @@ You can see the parts of this series here:
 - [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) - Custom Custom Custom
 - [Tut 07](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07) - Custom like a bike
 - Tut 08 - This article
+- [Tut 09](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-09) - It rains cats and dogs... and crabs! Rusty Meto-Geography [P. II]
 
 This time we shall start to see some practical applications of what we saw so far. I'm already excited, aren't you as well?
 

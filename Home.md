@@ -16,6 +16,7 @@ Yes, I'm humbling joining the fight to widespread [Rust](https://www.rust-lang.o
 - [Tut 06](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-06) - Custom Custom Custom
 - [Tut 07](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-07) - Custom like a bike
 - [Tut 08](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-08) - Dr. Ferris, I presume? Web Geography, injected with Rust! [P. I]
+- [Tut 09](https://github.com/davidedelpapa/yew-tutorial/wiki/Tut-09) - It rains cats and dogs... and crabs! Rusty Meto-Geography [P. II]
 
 ## Code to follow the tutorials
 
@@ -63,3 +64,10 @@ With the following tags:
 | -------- | :--------: | ---: |
 | v8p2     | Tutorial 8 |    2 |
 | v8p3     | Tutorial 8 |    3 |
+| v9p1     | Tutorial 9 |    1 |
+| v9p2     | Tutorial 9 |    2 |
+| v9p3     | Tutorial 9 |    3 |
+| v9p4a    | Tutorial 9 |   4a |
+| v9p4b    | Tutorial 9 |   4b |
+| v9p4c    | Tutorial 9 |   4c |
+| v9p4d    | Tutorial 9 |   4d |
